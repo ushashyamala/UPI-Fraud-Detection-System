@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>Manual Transaction History</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+</head>
+
+<body>
+
+<header>
+
+    <h1>Manual Transaction History</h1>
+
+    <p>Transactions entered manually by the user</p>
+
+</header>
+
+<nav>
+
+    <a href="/">Dashboard</a>
+
+    <a href="/transactions">Live Transactions</a>
+
+    <a href="/alerts">Live Alerts</a>
+
+    <a href="/manual">Manual Analysis</a>
+
+    <a href="/manual_history">Manual History</a>
+
+</nav>
+
+<div class="container">
+
+<h2>Manual Transactions</h2>
+
+<table>
+
+<tr>
+
+<th>Transaction ID</th>
+
+<th>Sender</th>
+
+<th>Receiver</th>
+
+<th>Amount</th>
+
+<th>Type</th>
+
+<th>Prediction</th>
+
+<th>Time</th>
+
+</tr>
+
+{% for row in manual_transactions %}
+
+<tr>
+
+<td>{{ row[0] }}</td>
+
+<td>{{ row[1] }}</td>
+
+<td>{{ row[2] }}</td>
+
+<td>₹ {{ row[3] }}</td>
+
+<td>{{ row[4] }}</td>
+
+<td>{{ row[5] }}</td>
+
+<td>{{ row[6] }}</td>
+
+</tr>
+
+{% endfor %}
+
+</table>
+
+</div>
+
+</body>
+
+</html>

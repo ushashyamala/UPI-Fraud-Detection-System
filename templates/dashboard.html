@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>UPI Fraud Detection Dashboard</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+
+    {% if latest_fraud %}
+
+    <div class="alert-box">
+        🚨 Fraud Alert!
+        <br>
+        Transaction ID: {{ latest_fraud[0] }}
+        <br>
+        Amount: ₹ {{ latest_fraud[1] }}
+        <br>
+        Detected {{ time_ago }}
+    </div>
+
+    {% endif %}
+
+    <header>
+        <h1>UPI Fraud Detection System</h1>
+        <p>Live Fraud Monitoring Dashboard</p>
+    </header>
+
+    <nav>
+
+        <a href="/">Dashboard</a>
+
+        <a href="/transactions">Live Transactions</a>
+
+        <a href="/alerts">Live Alerts</a>
+
+        <a href="/manual">Manual Analysis</a>
+
+        <a href="/manual_history">Manual History</a>
+
+    </nav>
+
+    <div class="container">
+
+        <div class="cards">
+
+            <div class="card">
+                <h3>Total Transactions</h3>
+                <h2>{{ total_transactions }}</h2>
+            </div>
+
+            <div class="card">
+                <h3>Fraud Transactions</h3>
+                <h2>{{ total_fraud }}</h2>
+            </div>
+
+            <div class="card">
+                <h3>Normal Transactions</h3>
+                <h2>{{ total_normal }}</h2>
+            </div>
+
+            <div class="card">
+                <h3>Total Amount</h3>
+                <h2>₹ {{ total_amount }}</h2>
+            </div>
+
+        </div>
+
+        <h2>Transaction Overview</h2>
+
+        <div style="width: 500px; margin: 20px auto;">
+            <canvas id="transactionChart"></canvas>
+        </div>
+
+        <script>
+            const ctx = document.getElementById('transactionChart');
+
+            new Chart(ctx, {
+                type: 'doughnut',
+                data: {
+                    labels: ['Fraud Transactions', 'Normal Transactions'],
+                    datasets: [{
+                        data: [{{ total_fraud }}, {{ total_normal }}],
+                        backgroundColor: [
+                            '#e74c3c',
+                            '#2ecc71'
+                        ],
+                        borderColor: [
+                            '#c0392b',
+                            '#27ae60'
+                        ],
+                        borderWidth: 1
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    plugins: {
+                        legend: {
+                            position: 'bottom'
+                        }
+                    }
+                }
+            });
+        </script>
+
+        <h2>Recent Transactions</h2>
+
+        <table>
+
+            <tr>
+                <th>Transaction ID</th>
+                <th>Amount</th>
+                <th>Status</th>
+                <th>Time</th>
+            </tr>
+
+            {% for transaction in recent_transactions %}
+
+            <tr>
+                <td>{{ transaction[0] }}</td>
+                <td>₹ {{ transaction[1] }}</td>
+
+                <td>
+                    {% if transaction[2] == "Fraud Transaction" %}
+                        <span class="fraud">Fraud</span>
+                    {% else %}
+                        <span class="normal">Normal</span>
+                    {% endif %}
+                </td>
+
+                <td>{{ transaction[3] }}</td>
+            </tr>
+
+            {% endfor %}
+
+        </table>
+
+    </div>
+
+    <script>
+        setInterval(function(){
+            location.reload();
+        }, 5000);
+    </script>
+
+</body>
+
+</html>

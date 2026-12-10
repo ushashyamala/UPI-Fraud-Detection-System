@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>Manual Transaction Analysis</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+</head>
+
+<body>
+
+<header>
+
+    <h1>Manual Transaction Analysis</h1>
+
+    <p>
+        Test a transaction manually and check whether
+        it is Fraud or Normal.
+    </p>
+
+</header>
+
+<nav>
+
+    <a href="/">Dashboard</a>
+
+    <a href="/transactions">Live Transactions</a>
+
+    <a href="/alerts">Live Alerts</a>
+
+    <a href="/manual">Manual Analysis</a>
+
+    <a href="/manual_history">Manual History</a>
+
+</nav>
+
+<div class="container">
+
+<h2>Enter Transaction Details</h2>
+
+<form id="manualForm">
+
+<label>Sender Name</label>
+
+<input
+type="text"
+id="sender"
+placeholder="Enter sender name"
+required>
+
+<br><br>
+
+<label>Receiver Name</label>
+
+<input
+type="text"
+id="receiver"
+placeholder="Enter receiver name"
+required>
+
+<br><br>
+
+<label>Amount</label>
+
+<input
+type="number"
+id="amount"
+placeholder="Enter amount"
+required>
+
+<br><br>
+
+<label>Transaction Type</label>
+
+<select id="type">
+
+<option value="PAYMENT">
+PAYMENT
+</option>
+
+<option value="TRANSFER">
+TRANSFER
+</option>
+
+<option value="CASH_OUT">
+CASH_OUT
+</option>
+
+<option value="DEBIT">
+DEBIT
+</option>
+
+</select>
+
+<br><br>
+
+<label>Sender Old Balance</label>
+
+<input
+type="number"
+id="oldbalanceOrg"
+required>
+
+<br><br>
+
+<label>Sender New Balance</label>
+
+<input
+type="number"
+id="newbalanceOrig"
+required>
+
+<br><br>
+
+<label>Receiver Old Balance</label>
+
+<input
+type="number"
+id="oldbalanceDest"
+required>
+
+<br><br>
+
+<label>Receiver New Balance</label>
+
+<input
+type="number"
+id="newbalanceDest"
+required>
+
+<br><br>
+
+<button type="submit">
+
+Analyze Transaction
+
+</button>
+
+<br><br>
+
+<button type="button" onclick="loadFraudDemo()">
+
+Load Fraud Demo
+
+</button>
+
+</form>
+
+<hr>
+
+<h2>
+
+Prediction Result
+
+</h2>
+
+<div id="result">
+
+Prediction will appear here.
+
+</div>
+
+</div>
+
+<script>
+
+document.getElementById("manualForm").addEventListener("submit", function(e){
+
+    e.preventDefault();
+
+    let data = {
+
+        sender: document.getElementById("sender").value,
+
+        receiver: document.getElementById("receiver").value,
+
+        amount: parseFloat(document.getElementById("amount").value),
+
+        transaction_type: document.getElementById("type").value,
+
+        oldbalanceOrg: parseFloat(document.getElementById("oldbalanceOrg").value),
+
+        newbalanceOrig: parseFloat(document.getElementById("newbalanceOrig").value),
+
+        oldbalanceDest: parseFloat(document.getElementById("oldbalanceDest").value),
+
+        newbalanceDest: parseFloat(document.getElementById("newbalanceDest").value)
+
+    };
+
+    fetch("/manual_predict", {
+
+        method:"POST",
+
+        headers:{
+            "Content-Type":"application/json"
+        },
+
+        body:JSON.stringify(data)
+
+    })
+
+    .then(response=>response.json())
+
+    .then(result=>{
+
+        let color = result.prediction === "Fraud Transaction"
+            ? "red"
+            : "green";
+
+        document.getElementById("result").innerHTML = `
+
+        <div style="border:2px solid ${color};
+                    padding:20px;
+                    border-radius:10px;
+                    background:#f9f9f9;">
+
+            <h2 style="color:${color};">
+                ${result.prediction}
+            </h2>
+
+            <p><b>Transaction ID:</b> ${result.transaction_id}</p>
+
+            <p><b>Fraud Probability:</b> ${result.fraud_probability}%</p>
+
+        </div>
+
+        `;
+
+    });
+
+});
+
+function loadFraudDemo(){
+
+    document.getElementById("sender").value = "C1305486145";
+
+    document.getElementById("receiver").value = "C553264065";
+
+    document.getElementById("amount").value = 181;
+
+    document.getElementById("type").value = "TRANSFER";
+
+    document.getElementById("oldbalanceOrg").value = 181;
+
+    document.getElementById("newbalanceOrig").value = 0;
+
+    document.getElementById("oldbalanceDest").value = 0;
+
+    document.getElementById("newbalanceDest").value = 0;
+
+}
+
+</script>
+
+</body>
+
+</html>

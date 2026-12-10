@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Transactions</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+<header>
+    <h1>UPI Fraud Detection System</h1>
+    <p>Transaction Monitoring</p>
+</header>
+
+<nav>
+
+    <a href="/">Dashboard</a>
+
+    <a href="/transactions">Live Transactions</a>
+
+    <a href="/alerts">Live Alerts</a>
+
+    <a href="/manual">Manual Analysis</a>
+
+    <a href="/manual_history">Manual History</a>
+
+</nav>
+
+<div class="container">
+
+<h2>Recent Transactions</h2>
+
+<table>
+
+<tr>
+    <th>Transaction ID</th>
+    <th>Sender</th>
+    <th>Receiver</th>
+    <th>Amount</th>
+    <th>Time</th>
+    <th>Status</th>
+</tr>
+
+{% for transaction in transactions %}
+
+<tr>
+
+    <td>{{ transaction[0] }}</td>
+    <td>{{ transaction[1] }}</td>
+    <td>{{ transaction[2] }}</td>
+    <td>₹ {{ transaction[3] }}</td>
+    <td>{{ transaction[4] }}</td>
+
+    <td>
+        {% if transaction[5] == "Fraud Transaction" %}
+            <span class="fraud">Fraud</span>
+        {% else %}
+            <span class="normal">Normal</span>
+        {% endif %}
+    </td>
+
+</tr>
+
+{% endfor %}
+
+</table>
+
+</div>
+
+<script>
+    setTimeout(function () {
+        location.reload();
+    }, 60000);
+</script>
+
+</body>
+
+</html>

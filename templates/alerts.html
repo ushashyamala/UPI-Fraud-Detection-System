@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Live Fraud Alerts</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+
+</head>
+
+<body>
+
+<header>
+    <h1>🚨 Live Fraud Alerts</h1>
+    <p>Live Suspicious Transaction Monitoring</p>
+</header>
+
+
+<nav>
+
+    <a href="/">Dashboard</a>
+
+    <a href="/transactions">Live Transactions</a>
+
+    <a href="/alerts">Live Alerts</a>
+
+    <a href="/manual">Manual Analysis</a>
+
+    <a href="/manual_history">Manual History</a>
+
+</nav>
+
+
+<div class="container">
+
+<h2>Fraud Transactions Detected</h2>
+
+
+<table>
+
+<tr>
+    <th>Transaction ID</th>
+    <th>Sender</th>
+    <th>Receiver</th>
+    <th>Amount</th>
+    <th>Time</th>
+    <th>Fraud Probability</th>
+    <th>Risk Level</th>
+</tr>
+
+
+{% for transaction in fraud_transactions %}
+
+<tr>
+
+<td>{{ transaction[0] }}</td>
+
+<td>{{ transaction[1] }}</td>
+
+<td>{{ transaction[2] }}</td>
+
+<td>₹ {{ transaction[3] }}</td>
+
+<td>{{ transaction[4] }}</td>
+
+<td>{{ transaction[5] }}%</td>
+
+
+<td>
+
+{% if transaction[6] == "High Risk" %}
+
+<span class="fraud">
+    High Risk
+</span>
+
+{% elif transaction[6] == "Medium Risk" %}
+
+<span class="warning">
+    Medium Risk
+</span>
+
+{% else %}
+
+<span class="normal">
+    Low Risk
+</span>
+
+{% endif %}
+
+
+</td>
+
+
+</tr>
+
+
+{% endfor %}
+
+
+</table>
+
+
+</div>
+
+
+</body>
+
+</html>
